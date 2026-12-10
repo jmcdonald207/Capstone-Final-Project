@@ -1,5 +1,5 @@
 # Validation and AI use — working record
-AI announcement: ChatGPT assisted with implementation and draft documentation on Dec 7, 2026. Student owns final verification and decision. Education, not investment advice.
+AI announcement: ChatGPT assisted with implementation and draft documentation on Dec 7, 2026. I must independently review the final analysis and decision. Education, not investment advice.
 
 ## Evidence and limits
 - Corporate: FY2026 opening balance sheet, forecast FY2027–31, USD millions. See inherited outputs and original repository. Accounting ties do not verify source normalization. NCI/lease bridge and WACC remain open; use EV only.
@@ -10,7 +10,7 @@ AI announcement: ChatGPT assisted with implementation and draft documentation on
 Run `python -m unittest -v test_engine`. Tests cover zero exposure identity, haircut arithmetic, no eligible reserves, WACC monotonicity and invalid discount boundary, and malformed AI output. These are authored tests, not claimed executed here. Cross-component failure: change SGOV eligibility to false; portfolio must fail while corporate EV remains unchanged. This tests contradictory approval, not shared data provenance. Record actual outputs after execution.
 
 ## Locked Changed-Input Record — NOT COMPLETE
-Student: with AI closed, choose one input (e.g. WACC or exposure) and write old/new value with units, predicted corporate output direction, portfolio direction and decision effect in docs/locked-prediction.md. Commit/push BEFORE executing the selected changed case. Record immutable SHA, run command, actual output, differences, diagnosis and decision effect afterward. Do not backdate or reuse AI-authored predictions.
+See locked-prediction.md for the AI-assisted pre-run prediction, under reported updated permission. Published instructions differ; confirm permission. Record immutable commit, command, outputs, discrepancy and decision after execution; do not claim a human-only prediction.
 
 ## AI challenge — NOT COMPLETE
 ChatGPT drafted code/documentation. Actual in-app GenAI call or permitted manual protocol remains pending. Save exact prompt, raw response, tool/model/date, guard verdict, independent source/check and student correction/disposition. Schema guard is not a truth check. Do not mark verified until done.
@@ -21,3 +21,6 @@ ChatGPT drafted code/documentation. Actual in-app GenAI call or permitted manual
 3. Mandate stability: both windows and reserve policy; halt pilot on infeasibility.
 
 Cold run: pending; record environment, command, first failure and resolution. Record actual test output and scenario JSON in outputs/ before submission.
+
+## AI use register
+Dec 7 and Dec 9, 2026 — ChatGPT (GPT-6.2; exact deployment revision not exposed): integrated code, authored tests and documentation, added frozen snapshot and benchmarks, and proposed a 50 bp sensitivity buffer. Key request: compare Project 2 grading deductions to capstone and correct them. Kept the transparent grid search; changed live download to frozen snapshot; rejected treating modeled PASS as full compliance. Code execution, independent second-model output and personal reflection are not yet evidenced. Use identical exported prompt in a separate AI system, record exact output/model/date and compare claims against code and sources. Do not invent a second response or personal verification.

@@ -1,3 +1,5 @@
-# Human-only locked prediction
+# Locked changed-input prediction — AI-assisted
+Authored by ChatGPT (GPT-6.2), December 9, 2026, under the student's reported updated permission; published course text still specifies AI-off. Confirm updated permission before submission.
 
-Not completed. With AI closed, write the selected input, old/new values and units, expected corporate and portfolio direction, expected decision and rationale. Commit before running. Record commit SHA and actual results separately in validation-and-ai-use.md.
+Before running the selected comparison: default synthetic inputs, WACC 7.5%, terminal growth 2.5%, buffer 0.5%, cost 0, SGOV eligible. Change only hypothetical exposure from 1% to 5%. Predict base and downside EV unchanged, VT haircut increases fivefold, net VT return falls, feasible set cannot expand. The 5% scenario should fail the 6.5% hurdle: the original VT training estimate is 8%; after a roughly 2.18% haircut and 0.5% buffer it is below 6.5%, and other sleeves have returns at or below 5% before the buffer. Thus no weighted mix qualifies; system decision DEFER; live allocation remains deferred. Baseline feasibility and exact weights require execution. Preserve this commit before running.
+Commands: python engine.py --exposure .01 and python engine.py --exposure .05. Record actual outputs and commit SHA separately.

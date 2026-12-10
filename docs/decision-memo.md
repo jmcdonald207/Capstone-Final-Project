@@ -1,5 +1,5 @@
-# Decision memo — draft for student review
-AI announcement: ChatGPT assisted with integration and drafting on Dec 7, 2026; final analysis and decision require student verification and ownership. Education, not investment advice.
+# Decision memo — research decision
+AI announcement: ChatGPT assisted with integration and drafting on Dec 7, 2026; I must verify and own the final analysis and decision. Education, not investment advice.
 
 **Committee ask:** authorize continued research only; defer live allocation. **System decision:** revise before decision use.
 
@@ -8,3 +8,5 @@ Project 1's archived FY2026-base DCF produced base EV $299,780.90m and downside 
 Project 2's archived historical 60-month and 36-month runs allocated 45% and 15% to VT, respectively, both passing the modeled 6.5% hurdle and 3% reserves. Window dependence is substantial. These are inherited results, not capstone results. Default capstone inputs are course training estimates; the integrated result must be confirmed from the actual run before final submission.
 
 **Conditions:** reconcile the FY2026 filing inputs and capital cost; verify actual exposure and reserve eligibility; retain reproducible price vintage and compare both windows; independently disposition AI challenge. If either window or the reserve rule fails, halt pilot; if assumptions and validation close, reconsider research pilot only. No model can establish actual future returns, actual VT exposure, or a fair common-share value here.
+
+**Research protocol:** seven-year horizon, annual rebalance, CPI assumption 2.5% plus 4% net return over rolling five years; $100m illustrative portfolio and $750k quarterly payout. Research pilot ends January 31, 2027 (proposed, not approved), no trades. SGOV is a scenario reserve proxy only; actual eligibility needs written approval. Monitor reserve calendar-year total return (including distributions); a loss greater than 10% triggers immediate pause and committee escalation, not a guarantee. The 8% issuer cap requires look-through holdings, 25% annual turnover needs current holdings (half the sum of absolute weight changes), 90% five-day redemption needs liquidity evidence. Do not certify the full mandate. Compare equal-weight and 60/40 on identical inputs and report the 50 bp annual uncertainty haircut; no statistically calibrated forward forecast is claimed. Final numeric comparison requires executed evidence.

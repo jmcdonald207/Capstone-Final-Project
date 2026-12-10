@@ -6,18 +6,19 @@ st.set_page_config(page_title="Walmart × Portfolio | Capstone",layout="wide")
 @st.cache_resource
 def lock(): return threading.Lock()
 st.title("Walmart × Meridian portfolio research")
-st.caption("AI-assisted development using ChatGPT. Education, not investment advice. Student approval pending.")
+st.caption("AI-assisted development using ChatGPT. Education, not investment advice. Research demonstration.")
 st.warning("Walmart EV downside is a hypothetical stress input, not a forecast of VT returns. Default inputs are synthetic course values.")
 with st.sidebar:
-    market=st.checkbox("Use historical Yahoo adjusted closes (network required)")
+    market=st.checkbox("Use frozen historical price snapshot")
     months=st.selectbox("Monthly return window",[60,36])
     wacc=st.slider("WACC (%)",4.0,15.0,7.5,.5)/100
     g=st.slider("Terminal growth (%)",0.,3.5,2.5,.5)/100
     exposure=st.slider("Hypothetical VT exposure (%)",0.,5.,1.,.25)/100
     cost=st.slider("Annual cost (basis points)",0,100,0,10)/10000
+    buffer=st.slider("Annual estimation buffer (basis points)",0,200,50,10)/10000
     eligible=st.checkbox("SGOV eligible for reserves (assumption)",True)
 try:
-    with lock(): r=evaluate(wacc,g,exposure,cost,eligible,market,months)
+    with lock(): r=evaluate(wacc,g,exposure,cost,eligible,market,months,buffer)
 except Exception as e:
     st.error("Evidence insufficient: "+str(e)); st.stop()
 a,b,c=st.columns(3)
@@ -33,6 +34,17 @@ for label,key in [("Unstressed mandate","baseline"),("Integrated stress","stress
         st.success("PASS — modeled hurdle and reserve only")
         st.bar_chart(dict(zip(TICKERS,v["weights"])))
         st.write(f"Return {v['expected_return']:.2%} | Volatility {v['volatility']:.2%} | Reserve {v['reserve_eligible_weight']:.2%}")
+st.subheader("Same-data comparisons (all under integrated stress and buffer)")
+rows=[]
+for label,v in [("Constrained",r["stressed"]),("Equal weight",r["benchmarks"]["equal_weight"]),("60/40",r["benchmarks"]["60_40"])]:
+    if v:
+        rows.append(dict(Portfolio=label,**{t:f"{w:.1%}" for t,w in zip(TICKERS,v["weights"])},Return=f"{v['expected_return']:.2%}",Volatility=f"{v['volatility']:.2%}",Reserve=f"{v['reserve_eligible_weight']:.2%}",Hurdle=v["expected_return"]>=.065-1e-12,Reserve_rule=v["reserve_eligible_weight"]>=.03-1e-12))
+st.dataframe(rows,hide_index=True)
+st.subheader("Full mandate — NOT CERTIFIED")
+st.json(r["mandate_checks"])
+if r["signal_12m"] is not None:
+    st.write(f"VT trailing 12-month signal through October 2026: {r['signal_12m']:.2%}; retrospective, not verified historical vintage.")
+    st.json(r["snapshot"])
 st.subheader("Decision")
 st.write(r["action"]," | System:",r["system"])
 st.download_button("Download scenario JSON",json.dumps(r,indent=2),"scenario.json")

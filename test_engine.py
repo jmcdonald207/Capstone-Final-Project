@@ -6,7 +6,10 @@ class Tests(unittest.TestCase):
         a=evaluate(exposure=0); b=evaluate(exposure=.01)
         self.assertEqual(a["baseline"],a["stressed"])
         self.assertGreater(b["vt_drag"],0)
-        self.assertAlmostEqual(b["vt_before"]-b["vt_after"],b["vt_drag"])
+        self.assertAlmostEqual(b["vt_before"]-b["vt_after"],b["vt_drag"]+b["buffer"])
+        self.assertEqual(b["benchmarks"]["equal_weight"]["weights"],[.25]*4)
+        self.assertEqual(b["benchmarks"]["60_40"]["weights"],[0,0,.4,.6])
+        self.assertEqual(b["full_mandate"],"NOT CERTIFIED")
     def test_reserve(self):
         r=evaluate(eligible=False)
         self.assertIsNone(r["stressed"])
