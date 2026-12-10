@@ -3,6 +3,7 @@ import math
 from investment.portfolio import covariance_matrix, portfolio_volatility, expected_return
 from investment.evidence import load_snapshot, signal
 from investment.compliance import assess
+from investment.full_optimizer import optimize_full
 from corporate import walmart_project1 as w
 from investment.portfolio import search_portfolio, SLEEVES, CORRELATIONS
 
@@ -47,7 +48,9 @@ def evaluate(wacc=.075, terminal_g=.025, exposure=.01, cost=0., eligible=True, m
         return dict(weights=weights,expected_return=ret,volatility=portfolio_volatility(weights,cov),reserve_eligible_weight=reserve,hurdle_pass=ret>=OBJECTIVE-1e-12,reserve_pass=reserve>=RESERVE-1e-12)
     benchmarks={"equal_weight":measures([.25]*4),"60_40":measures([0,0,.4,.6])}
     checks,status=assess(stressed["weights"] if stressed else None,prices if market else None,issuer_evidence,turnover_record,liquidity_record,eligible)
-    return dict(equity_bridges={"downside":low["equity_bridge"],"base":base["equity_bridge"],"upside":high["equity_bridge"]},benchmarks=benchmarks,mandate_checks=checks,full_mandate=status,buffer=buffer,signal_12m=signal(prices,"2026-10","2026-11") if market else None,snapshot=meta if market else None,base_ev=base["enterprise"],low_ev=low["enterprise"],severity=severity,exposure=exposure,vt_drag=drag,vt_before=sleeves[3]["expected_return"],vt_after=adjusted[3]["expected_return"],baseline=baseline,stressed=stressed,mode="historical adjusted closes" if market else "course synthetic training inputs",months=months if market else None,action="Research only; defer live allocation",system="DEFER" if status=="FAIL" else "REVISE",wacc=wacc,terminal_g=terminal_g,cost=cost,eligible=eligible)
+    full=optimize_full([s["expected_return"] for s in adjusted],cov,prices if market else None,issuer_evidence,turnover_record,liquidity_record,eligible)
+    full_checks,full_status=assess(full["portfolio"]["weights"],prices,issuer_evidence,turnover_record,liquidity_record,eligible) if full["portfolio"] else ({},full["status"])
+    return dict(full_optimization=full,full_optimization_checks=full_checks,full_optimization_status=full_status,equity_bridges={"downside":low["equity_bridge"],"base":base["equity_bridge"],"upside":high["equity_bridge"]},benchmarks=benchmarks,mandate_checks=checks,full_mandate=status,buffer=buffer,signal_12m=signal(prices,"2026-10","2026-11") if market else None,snapshot=meta if market else None,base_ev=base["enterprise"],low_ev=low["enterprise"],severity=severity,exposure=exposure,vt_drag=drag,vt_before=sleeves[3]["expected_return"],vt_after=adjusted[3]["expected_return"],baseline=baseline,stressed=stressed,mode="historical adjusted closes" if market else "course synthetic training inputs",months=months if market else None,action="Research only; defer live allocation",system="REVISE" if full["portfolio"] else "DEFER",wacc=wacc,terminal_g=terminal_g,cost=cost,eligible=eligible)
 
 if __name__=="__main__":
     import argparse,json

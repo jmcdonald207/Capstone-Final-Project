@@ -29,3 +29,5 @@ Use frozen actual SGOV adjusted closes. December-to-December returns for 2022–
 
 ## Verdict
 Any demonstrated failure yields FAIL. Missing or invalid evidence yields NOT CERTIFIED unless a failure already exists. A conditional numerical pass requires historical mode and every numerical evidence check to pass. Source authentication, policy approval, rolling five-year realized objective, future monitoring and independent validation remain necessary. The existing optimizer screens return and reserves; the compliance layer tests the resulting target and does not yet optimize over all additional constraints.
+
+Update Dec 10: the separate simultaneous optimizer now includes the issuer, turnover and liquidity constraints in the search itself. See full-optimization.md. Earlier candidate-only descriptions apply only to the original comparison mode.

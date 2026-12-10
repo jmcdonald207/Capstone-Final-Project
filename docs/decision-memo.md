@@ -15,3 +15,5 @@ See [mandate evidence protocol](mandate-evidence.md). Full issuer aggregation, a
 
 ## December 10 valuation update
 January 2026 general retail WACC 7.27% and grocery/food WACC 7.24% support retaining 7.50% as an industry-based analyst assumption. Archived base EV $299,780.90m yields conditional common equity $252,421.90m ($31.66/share) after cash, funded debt, finance leases and both NCI balances. Lease cash flow consistency and market NCI remain unresolved. See [WACC](wacc-justification.md) and [bridge](equity-reconciliation.md). EV stress and research-only decision remain unchanged; reconcile actual execution before submission.
+
+Dec 10 update: simultaneous numerical optimization is now implemented separately from the original return/reserve benchmark. No actual full-mandate result is claimed without complete dated evidence and execution. Defer live allocation; do not substitute model assumptions for holdings or turnover records.

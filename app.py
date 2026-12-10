@@ -69,7 +69,7 @@ for label,v in [("Constrained",r["stressed"]),("Equal weight",r["benchmarks"]["e
     if v:
         rows.append(dict(Portfolio=label,**{t:f"{w:.1%}" for t,w in zip(TICKERS,v["weights"])},Return=f"{v['expected_return']:.2%}",Volatility=f"{v['volatility']:.2%}",Reserve=f"{v['reserve_eligible_weight']:.2%}",Hurdle=v["expected_return"]>=.065-1e-12,Reserve_rule=v["reserve_eligible_weight"]>=.03-1e-12))
 st.dataframe(rows,hide_index=True)
-st.subheader("Full mandate — "+r["full_mandate"])
+st.subheader("Original return/reserve candidate — "+r["full_mandate"])
 st.dataframe([{"Requirement":k,"Status":v["verdict"],"Evidence / limitation":v.get("note","")} for k,v in r["mandate_checks"].items()],hide_index=True)
 for k,v in r["mandate_checks"].items():
     with st.expander(k+" — evidence details"):
@@ -77,6 +77,27 @@ for k,v in r["mandate_checks"].items():
             st.dataframe([{"Issuer":x["issuer"],"Portfolio exposure (%)":100*x["weight"]} for x in v["issuers"]],hide_index=True)
         st.json({a:b for a,b in v.items() if a!="issuers"})
 st.caption("Evidence files are user-supplied; numerical checks are not independent authentication or actual committee approval.")
+st.subheader("Simultaneous full-mandate optimization")
+full=r["full_optimization"]
+st.write("Status:",full["status"])
+if full["portfolio"]:
+    v=full["portfolio"]
+    st.dataframe([{"ETF":t,"Weight (%)":100*w} for t,w in zip(TICKERS,v["weights"])],hide_index=True)
+    st.write(f"Net modeled return {v['expected_return']:.2%} | Volatility {v['volatility']:.2%} | Reserves {v['reserve_eligible_weight']:.2%}")
+    st.write("Binding constraints:",", ".join(full["binding"]) or "None within tolerance")
+    st.dataframe([{"Constraint":k,"Slack (percentage points)":100*v} for k,v in full["constraint_slack"].items()],hide_index=True)
+    st.write("Rechecked evidence:",r["full_optimization_status"])
+    with st.expander("Full-optimized issuer, turnover and liquidity details"):
+        for k,v in r["full_optimization_checks"].items():
+            st.write(k)
+            if "issuers" in v: st.dataframe(v["issuers"],hide_index=True)
+            st.json({a:b for a,b in v.items() if a!="issuers"})
+else:
+    st.warning(full.get("reason","Missing: "+", ".join(full.get("missing",[]))))
+if "maximum_return" in full: st.write(f"Maximum modeled return under non-return constraints: {full['maximum_return']:.2%}")
+if "grid_counts" in full: st.dataframe([{"Screen":k,"1% grid candidates":v} for k,v in full["grid_counts"].items()],hide_index=True)
+if full.get("grid_best"): st.write("Independent 1% grid minimum volatility:",f"{full['grid_best']['volatility']:.2%}")
+st.caption("Grid counts are individual screens except all_pass. Continuous result is conditional; no live approval. Liquidity fractions must be valid across candidate sizes.")
 if r["signal_12m"] is not None:
     st.write(f"VT trailing 12-month signal through October 2026: {r['signal_12m']:.2%}; retrospective, not verified historical vintage.")
     st.json(r["snapshot"])

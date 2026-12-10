@@ -30,3 +30,5 @@ ChatGPT GPT-6.2 implemented evidence imports, issuer aggregation, cumulative tur
 
 ## December 10 valuation update
 ChatGPT GPT-6.2 (deployment revision not exposed) checked FY2026 SEC balance sheet, 10-K shares and Damodaran January 2026 industry data, implemented conditional bridge and authored tests. See [WACC](wacc-justification.md) and [bridge](equity-reconciliation.md). Kept EV-only stress and original reverse DCF; rejected treating carrying NCI and unresolved lease cash flows as verified fair value. Student must independently check sources, run tests and save output. No student verification or test execution claimed.
+
+Dec 10 — ChatGPT GPT-6.2 added continuous convex minimum-variance optimization with LP feasibility, independent 1% grid and final evidence rechecks. Known-answer tests authored but execution not confirmed; no actual holdings or turnover evidence added. See full-optimization.md.

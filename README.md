@@ -32,3 +32,6 @@ See [feedback closure register](docs/feedback-closure.md), [data card](docs/data
 
 ## Evidence-based mandate checks
 See [mandate evidence protocol](docs/mandate-evidence.md). Upload actual normalized holdings, starting portfolio/turnover, and liquidity evidence in the sidebar. No assumed starting weights or issuer exposure are substituted. Run `py -m unittest -v test_engine test_compliance` on Windows. Historical reserve losses are computed from the frozen price series. The optimizer still screens return and reserves; the separate compliance layer checks its candidate.
+
+## Simultaneous full mandate optimizer
+The dashboard now retains the original 5% return/reserve screen and separately solves a continuous minimum-variance portfolio with every supported numerical constraint enforced simultaneously. Install updated requirements and run `py -m unittest -v test_engine test_compliance test_full_optimizer`. Upload same-date complete actual evidence and enable frozen historical prices. No missing input is substituted. See docs/full-optimization.md.
