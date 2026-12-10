@@ -21,11 +21,11 @@ SCENARIOS = {
     "base": {"growth": 0.0, "gross_margin": 0.0, "sga_ratio": 0.0, "capex": 0.0},
     "high": {"growth": 0.010, "gross_margin": 0.003, "sga_ratio": -0.005, "capex": -1000.0},
 }
-WACC = 0.075  # ASSUMPTION; needs independent capital-cost evidence.
+WACC = 0.075  # Industry benchmark plus analyst premium; see docs/wacc-justification.md.
 TERMINAL_GROWTH = 0.025
 MARKET_PRICE = 105.83  # Historic 2026-09-09 price from earlier project notes; independently verify.
 # Total equity includes noncontrolling interests, so do not silently treat all EV as common equity.
-NONCONTROLLING_INTEREST = None  # Must source and reconcile before a committee-ready EV bridge.
+NONCONTROLLING_INTEREST = 6270.0 + 293.0  # FY2026 book-value proxy.
 OTHER_NONOPERATING_ADJUSTMENTS = None  # Pension, investments, lease definition, etc.
 
 def scenario_inputs(name):
@@ -76,9 +76,14 @@ def dcf(fcff, wacc=WACC, terminal_g=TERMINAL_GROWTH):
     # Provisional common equity proxy, with known omitted claims expressly unresolved.
     equity_proxy = enterprise + cash - debt
     price_proxy = equity_proxy/M.SHARES
+    try:
+        from corporate.valuation_bridge import reconcile
+    except ModuleNotFoundError:
+        from valuation_bridge import reconcile
+    bridge = reconcile(enterprise)
     return dict(enterprise=enterprise, pv_explicit=pv_explicit, pv_terminal=pv_tv,
                 terminal_share=pv_tv/enterprise, debt=debt, cash=cash,
-                equity_proxy=equity_proxy, price_proxy=price_proxy)
+                equity_proxy=equity_proxy, price_proxy=price_proxy, equity_bridge=bridge)
 
 def verify():
     assert len(M.YEARS)==5
@@ -144,7 +149,8 @@ def main():
               "PV terminal:",round(result["pv_terminal"],2))
         print(" EV:",round(result["enterprise"],2),
               "Cash:",result["cash"],"Interest debt:",result["debt"])
-        print(" COMMON EQUITY PROXY:",round(result["equity_proxy"],2),
+        print(" ADJUSTED CONDITIONAL $/SHARE:",round(result["equity_bridge"]["adjusted_per_share"],2))
+        print(" ORIGINAL COMMON EQUITY PROXY:",round(result["equity_proxy"],2),
               "VALUE/SHARE PROXY:",round(result["price_proxy"],2),
               "Terminal share:",f'{result["terminal_share"]:.2%}')
     for wacc in (0.065,0.075,0.085):

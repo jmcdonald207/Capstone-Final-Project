@@ -27,3 +27,6 @@ Dec 7 and Dec 9, 2026 — ChatGPT (GPT-6.2; exact deployment revision not expose
 
 ## Mandate evidence update
 ChatGPT GPT-6.2 implemented evidence imports, issuer aggregation, cumulative turnover, liquidity weighting and complete-calendar-year reserve history. Test fixtures are explicitly synthetic known-answer checks, not actual holdings. Actual source files and executed tests remain to be supplied; no certification claimed. See mandate-evidence.md.
+
+## December 10 valuation update
+ChatGPT GPT-6.2 (deployment revision not exposed) checked FY2026 SEC balance sheet, 10-K shares and Damodaran January 2026 industry data, implemented conditional bridge and authored tests. See [WACC](wacc-justification.md) and [bridge](equity-reconciliation.md). Kept EV-only stress and original reverse DCF; rejected treating carrying NCI and unresolved lease cash flows as verified fair value. Student must independently check sources, run tests and save output. No student verification or test execution claimed.

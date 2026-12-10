@@ -50,6 +50,11 @@ a.metric("Base EV (USD millions)",f"{r['base_ev']:,.0f}")
 b.metric("Downside EV (USD millions)",f"{r['low_ev']:,.0f}")
 c.metric("VT scenario drag (bp)",f"{r['vt_drag']*10000:.2f}")
 st.write("Input basis:",r["mode"]," | Walmart fiscal base: Jan 31, 2026; forecast FY2027–31.")
+st.subheader("WACC and common-equity reconciliation")
+st.caption("January 2026 industry WACC: general retail 7.27%; grocery/food 7.24%. Default 7.50% includes an analyst-selected premium, not Walmart-specific WACC.")
+st.markdown("[WACC rationale](https://github.com/jmcdonald207/Capstone-Final-Project/blob/main/docs/wacc-justification.md) | [Equity bridge](https://github.com/jmcdonald207/Capstone-Final-Project/blob/main/docs/equity-reconciliation.md)")
+st.warning("Conditional proxies only: lease cash flow consistency and market NCI remain unresolved. Portfolio stress uses EV.")
+st.dataframe([{"Scenario":k,"EV ($m)":round(v["enterprise"],2),"Cash ($m)":v["cash"],"Funded debt ($m)":v["funded_debt"],"Finance leases ($m)":v["finance_leases"],"NCI ($m)":v["nci"]+v["redeemable_nci"],"Adjusted equity ($m)":round(v["adjusted_equity_proxy"],2),"Original $/share":round(v["original_per_share"],2),"Adjusted $/share":round(v["adjusted_per_share"],2),"Diluted sensitivity":round(v["diluted_share_sensitivity"],2),"Excess cash sensitivity":round(v["excess_cash_sensitivity"],2)} for k,v in r["equity_bridges"].items()],hide_index=True)
 for label,key in [("Unstressed mandate","baseline"),("Integrated stress","stressed")]:
     st.subheader(label)
     v=r[key]
