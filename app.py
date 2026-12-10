@@ -1,15 +1,31 @@
 import json, threading
 import streamlit as st
 from engine import evaluate,TICKERS
+from investment.evidence import SNAPSHOT, META, freeze, load_snapshot
 from ai_review import prompt,guard,call_ai
 st.set_page_config(page_title="Walmart × Portfolio | Capstone",layout="wide")
 @st.cache_resource
 def lock(): return threading.Lock()
 st.title("Walmart × Meridian portfolio research")
 st.caption("AI-assisted development using ChatGPT. Education, not investment advice. Research demonstration.")
-st.warning("Walmart EV downside is a hypothetical stress input, not a forecast of VT returns. Default inputs are synthetic course values.")
+st.warning("Walmart EV downside is a hypothetical stress input, not a forecast of VT returns. Historical mode uses frozen adjusted closes; synthetic mode is for demonstration only.")
 with st.sidebar:
-    market=st.checkbox("Use frozen historical price snapshot")
+    ready=SNAPSHOT.exists() and META.exists()
+    market=st.checkbox("Use frozen historical price snapshot",value=ready)
+    if ready:
+        st.caption("Saved historical snapshot found.")
+    elif st.button("Download and freeze actual historical prices"):
+        try:
+            with st.spinner("Retrieving SGOV, IEF, BND and VT adjusted prices..."):
+                freeze()
+            st.session_state["historical_download_complete"]=True
+            st.rerun()
+        except Exception as e:
+            st.error("Historical download failed: "+str(e))
+    else:
+        st.caption("Download once to enable actual historical inputs.")
+    if st.session_state.get("historical_download_complete"):
+        st.success("Historical snapshot saved.")
     months=st.selectbox("Monthly return window",[60,36])
     wacc=st.slider("WACC (%)",4.0,15.0,7.5,.5)/100
     g=st.slider("Terminal growth (%)",0.,3.5,2.5,.5)/100
@@ -17,6 +33,9 @@ with st.sidebar:
     cost=st.slider("Annual cost (basis points)",0,100,0,10)/10000
     buffer=st.slider("Annual estimation buffer (basis points)",0,200,50,10)/10000
     eligible=st.checkbox("SGOV eligible for reserves (assumption)",True)
+if market and not ready:
+    st.info("Download the historical snapshot first using the sidebar button, or select synthetic demonstration mode.")
+    st.stop()
 try:
     with lock(): r=evaluate(wacc,g,exposure,cost,eligible,market,months,buffer)
 except Exception as e:
@@ -45,6 +64,8 @@ st.json(r["mandate_checks"])
 if r["signal_12m"] is not None:
     st.write(f"VT trailing 12-month signal through October 2026: {r['signal_12m']:.2%}; retrospective, not verified historical vintage.")
     st.json(r["snapshot"])
+    st.download_button("Download frozen price CSV",SNAPSHOT.read_bytes(),"monthly_prices.csv","text/csv")
+    st.download_button("Download snapshot metadata",META.read_bytes(),"snapshot.json","application/json")
 st.subheader("Decision")
 st.write(r["action"]," | System:",r["system"])
 st.download_button("Download scenario JSON",json.dumps(r,indent=2),"scenario.json")
