@@ -29,3 +29,6 @@ Draft research system; no live investment. The AI-assisted prediction is in docs
 
 ## Grading-feedback repairs
 See [feedback closure register](docs/feedback-closure.md), [data card](docs/data-card.md), and [recording checklist](docs/recording-checklist.md). The 50 bp annual buffer is a scenario assumption, not a statistically calibrated estimate. Same-data equal weight and 60/40 are shown alongside the constrained portfolio. Full mandate is never certified merely because return and reserves pass.
+
+## Evidence-based mandate checks
+See [mandate evidence protocol](docs/mandate-evidence.md). Upload actual normalized holdings, starting portfolio/turnover, and liquidity evidence in the sidebar. No assumed starting weights or issuer exposure are substituted. Run `py -m unittest -v test_engine test_compliance` on Windows. Historical reserve losses are computed from the frozen price series. The optimizer still screens return and reserves; the separate compliance layer checks its candidate.

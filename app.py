@@ -33,11 +33,16 @@ with st.sidebar:
     cost=st.slider("Annual cost (basis points)",0,100,0,10)/10000
     buffer=st.slider("Annual estimation buffer (basis points)",0,200,50,10)/10000
     eligible=st.checkbox("SGOV eligible for reserves (assumption)",True)
+with st.sidebar.expander("Actual mandate evidence"):
+    st.caption("Use normalized, source-dated CSV records. Do not enter guessed holdings. See docs/mandate-evidence.md.")
+    issuer_file=st.file_uploader("Complete issuer holdings CSV",type="csv",key="issuer")
+    turnover_file=st.file_uploader("Actual starting portfolio and YTD turnover CSV",type="csv",key="turnover")
+    liquidity_file=st.file_uploader("Position-size five-day liquidity CSV",type="csv",key="liquidity")
 if market and not ready:
     st.info("Download the historical snapshot first using the sidebar button, or select synthetic demonstration mode.")
     st.stop()
 try:
-    with lock(): r=evaluate(wacc,g,exposure,cost,eligible,market,months,buffer)
+    with lock(): r=evaluate(wacc,g,exposure,cost,eligible,market,months,buffer,issuer_evidence=issuer_file.getvalue() if issuer_file else None,turnover_record=turnover_file.getvalue() if turnover_file else None,liquidity_record=liquidity_file.getvalue() if liquidity_file else None)
 except Exception as e:
     st.error("Evidence insufficient: "+str(e)); st.stop()
 a,b,c=st.columns(3)
@@ -59,8 +64,14 @@ for label,v in [("Constrained",r["stressed"]),("Equal weight",r["benchmarks"]["e
     if v:
         rows.append(dict(Portfolio=label,**{t:f"{w:.1%}" for t,w in zip(TICKERS,v["weights"])},Return=f"{v['expected_return']:.2%}",Volatility=f"{v['volatility']:.2%}",Reserve=f"{v['reserve_eligible_weight']:.2%}",Hurdle=v["expected_return"]>=.065-1e-12,Reserve_rule=v["reserve_eligible_weight"]>=.03-1e-12))
 st.dataframe(rows,hide_index=True)
-st.subheader("Full mandate — NOT CERTIFIED")
-st.json(r["mandate_checks"])
+st.subheader("Full mandate — "+r["full_mandate"])
+st.dataframe([{"Requirement":k,"Status":v["verdict"],"Evidence / limitation":v.get("note","")} for k,v in r["mandate_checks"].items()],hide_index=True)
+for k,v in r["mandate_checks"].items():
+    with st.expander(k+" — evidence details"):
+        if "issuers" in v:
+            st.dataframe([{"Issuer":x["issuer"],"Portfolio exposure (%)":100*x["weight"]} for x in v["issuers"]],hide_index=True)
+        st.json({a:b for a,b in v.items() if a!="issuers"})
+st.caption("Evidence files are user-supplied; numerical checks are not independent authentication or actual committee approval.")
 if r["signal_12m"] is not None:
     st.write(f"VT trailing 12-month signal through October 2026: {r['signal_12m']:.2%}; retrospective, not verified historical vintage.")
     st.json(r["snapshot"])

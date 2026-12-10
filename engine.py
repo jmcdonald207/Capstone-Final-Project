@@ -2,6 +2,7 @@
 import math
 from investment.portfolio import covariance_matrix, portfolio_volatility, expected_return
 from investment.evidence import load_snapshot, signal
+from investment.compliance import assess
 from corporate import walmart_project1 as w
 from investment.portfolio import search_portfolio, SLEEVES, CORRELATIONS
 
@@ -9,7 +10,7 @@ TICKERS=("SGOV","IEF","BND","VT")
 OBJECTIVE=.065
 RESERVE=.03
 
-def evaluate(wacc=.075, terminal_g=.025, exposure=.01, cost=0., eligible=True, market=False, months=60, buffer=.005, current_weights=None):
+def evaluate(wacc=.075, terminal_g=.025, exposure=.01, cost=0., eligible=True, market=False, months=60, buffer=.005, current_weights=None, issuer_evidence=None, turnover_record=None, liquidity_record=None):
     if not 0<=buffer<=.05 or months not in (36,60): raise ValueError('Invalid buffer or window')
     if not all(math.isfinite(x) for x in (wacc,terminal_g,exposure,cost)) or not 0<=exposure<=.05 or not 0<=cost<=.05:
         raise ValueError("Invalid scenario inputs")
@@ -44,12 +45,8 @@ def evaluate(wacc=.075, terminal_g=.025, exposure=.01, cost=0., eligible=True, m
         reserve=weights[0] if eligible else 0
         return dict(weights=weights,expected_return=ret,volatility=portfolio_volatility(weights,cov),reserve_eligible_weight=reserve,hurdle_pass=ret>=OBJECTIVE-1e-12,reserve_pass=reserve>=RESERVE-1e-12)
     benchmarks={"equal_weight":measures([.25]*4),"60_40":measures([0,0,.4,.6])}
-    checks={"long_only":"PASS","return_and_reserve":"PASS (modeled only)" if stressed else "FAIL","issuer_8pct":"UNVERIFIED — requires look-through issuer holdings and interpretation","liquidity_90pct_5days":"UNVERIFIED — requires redemption evidence","reserve_calendar_loss_10pct":"UNVERIFIED — prospective loss cannot be guaranteed","annual_turnover_25pct":"UNVERIFIED — starting holdings absent"}
-    if current_weights is not None and stressed:
-        if len(current_weights)!=4 or any(not math.isfinite(x) or x<0 for x in current_weights) or abs(sum(current_weights)-1)>1e-8:raise ValueError("Invalid starting weights")
-        turnover=sum(abs(a-b) for a,b in zip(current_weights,stressed["weights"]))/2
-        checks["annual_turnover_25pct"]={"value":turnover,"verdict":"PASS" if turnover<=.25 else "FAIL"}
-    return dict(benchmarks=benchmarks,mandate_checks=checks,full_mandate="NOT CERTIFIED",buffer=buffer,signal_12m=signal(prices,"2026-10","2026-11") if market else None,snapshot=meta if market else None,base_ev=base["enterprise"],low_ev=low["enterprise"],severity=severity,exposure=exposure,vt_drag=drag,vt_before=sleeves[3]["expected_return"],vt_after=adjusted[3]["expected_return"],baseline=baseline,stressed=stressed,mode="historical adjusted closes" if market else "course synthetic training inputs",months=months if market else None,action="Research only; defer live allocation",system="REVISE" if stressed is not None else "DEFER",wacc=wacc,terminal_g=terminal_g,cost=cost,eligible=eligible)
+    checks,status=assess(stressed["weights"] if stressed else None,prices if market else None,issuer_evidence,turnover_record,liquidity_record,eligible)
+    return dict(benchmarks=benchmarks,mandate_checks=checks,full_mandate=status,buffer=buffer,signal_12m=signal(prices,"2026-10","2026-11") if market else None,snapshot=meta if market else None,base_ev=base["enterprise"],low_ev=low["enterprise"],severity=severity,exposure=exposure,vt_drag=drag,vt_before=sleeves[3]["expected_return"],vt_after=adjusted[3]["expected_return"],baseline=baseline,stressed=stressed,mode="historical adjusted closes" if market else "course synthetic training inputs",months=months if market else None,action="Research only; defer live allocation",system="DEFER" if status=="FAIL" else "REVISE",wacc=wacc,terminal_g=terminal_g,cost=cost,eligible=eligible)
 
 if __name__=="__main__":
     import argparse,json

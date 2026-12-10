@@ -9,7 +9,7 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(b["vt_before"]-b["vt_after"],b["vt_drag"]+b["buffer"])
         self.assertEqual(b["benchmarks"]["equal_weight"]["weights"],[.25]*4)
         self.assertEqual(b["benchmarks"]["60_40"]["weights"],[0,0,.4,.6])
-        self.assertEqual(b["full_mandate"],"NOT CERTIFIED")
+        self.assertIn(b["full_mandate"],("NOT CERTIFIED","FAIL"))
     def test_reserve(self):
         r=evaluate(eligible=False)
         self.assertIsNone(r["stressed"])

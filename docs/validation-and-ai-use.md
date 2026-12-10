@@ -24,3 +24,6 @@ Cold run: pending; record environment, command, first failure and resolution. Re
 
 ## AI use register
 Dec 7 and Dec 9, 2026 — ChatGPT (GPT-6.2; exact deployment revision not exposed): integrated code, authored tests and documentation, added frozen snapshot and benchmarks, and proposed a 50 bp sensitivity buffer. Key request: compare Project 2 grading deductions to capstone and correct them. Kept the transparent grid search; changed live download to frozen snapshot; rejected treating modeled PASS as full compliance. Code execution, independent second-model output and personal reflection are not yet evidenced. Use identical exported prompt in a separate AI system, record exact output/model/date and compare claims against code and sources. Do not invent a second response or personal verification.
+
+## Mandate evidence update
+ChatGPT GPT-6.2 implemented evidence imports, issuer aggregation, cumulative turnover, liquidity weighting and complete-calendar-year reserve history. Test fixtures are explicitly synthetic known-answer checks, not actual holdings. Actual source files and executed tests remain to be supplied; no certification claimed. See mandate-evidence.md.
