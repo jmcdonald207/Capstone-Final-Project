@@ -1,0 +1,25 @@
+FIN 43900 — Capstone Project 3
+Video 1 — AI Development
+Presenter: Joshua McDonald
+YouTube displayed duration: 4:10
+REVIEW COPY — derived from YouTube automatic captions; terminology corrected, not independently audio-verified. Section timestamps are approximate. Unclear wording retained where necessary.
+
+[00:00:01] Introduction and prior projects
+
+My name is Joshua and the purpose of my capstone is to combine my previous Walmart corporate finance project and my investment management project into one financial decision support system. My first project focused on Walmart's financial performance and valuation. I developed financial forecasts, calculated free cash flow and used a discounted cash flow model to estimate enterprise value under different economic scenarios. My second project focused on portfolio optimization using four ETFs which were called SGOV, IEF, BND and VT. The objective was to identify the lowest volatility portfolio that satisfied a 6.5% expected annual return requirement and a minimum 3% liquidity reserve. For my capstone, I wanted these two applications to communicate with each other rather than operate independently.
+
+[00:00:56] Prior feedback and improvements
+
+One of the most important parts of developing this application was reviewing feedback from my previous projects. My project two feedback identified missing portfolio benchmarks, incomplete investment mandate testing, insufficient historical data preservation, and incomplete validation. The application now also includes functionality to preserve historic prices and calculate issuer concentration, turnover, and liquidity using documented financial evidence. These improvements allow the committee to better understand whether the optimized portfolio offers advantages over simpler investment strategies.
+
+[00:01:33] Corporate-to-investment integration
+
+The connection between my two projects begin with Walmart's corporate valuation. The archived base enterprise value is approximately 300 billion compared with a downside enterprise value of approximately 170 [unit not stated in captions]. This represents a decline of approximately 43.62%. This application combines this decline with selected Walmart exposure parameter to construct a return stress for the global equity ETF and VT. The adjustment the the adjusted return of this is then transferred into the portfolio optimization model.
+
+[00:02:09] AI development and verification
+
+AI helped me combine the Python files, develop the Streamlit interface and identify additional validation requirements. One important AI-assisted output was the calculation connecting Walmart's downside valuation to the portfolio model. This calculation can be checked by subtracting the downside enterprise value from the base enterprise value and dividing by the base enterprise value as seen on the left. Using the archived figures, this produced approximately 43.62%. Multiplying this result by the 1% exposure produces a reduced haircut of approximately 43.62 basis points. This arithmetic was checked independently of the AI system. I went through and looked at it. I also developed a generative AI reviewer inside the application. Its purpose is to identify potential weaknesses or contradictions and propose additional verification steps.
+
+[00:03:12] Lessons and conclusion
+
+One of the most important lessons from this project is that AI can help develop a financial application but it cannot substitute for financial evidence. For example, actual issuer holdings, starting portfolio weights and liquidity information are necessary to evaluate the complete investment mandate. Instead of allowing AI to invent these missing values, the applicate uh values were either find online through uh human interaction or the if I couldn't find values, the application was identified as sufficient evidence [caption unclear; possibly “insufficient evidence”]. The application also distinguishes historical market observations from model assumptions and hypothetical stress scenarios. Overall, my capstone demonstrated how AI can support financial analysis while preserving the importance of verification, professional judgment, and reproducibility. Thank you.

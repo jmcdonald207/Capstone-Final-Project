@@ -1,0 +1,37 @@
+FIN 43900 — Capstone Project 3
+Video 2 — Technical Walkthrough
+Presenter: Joshua McDonald
+YouTube displayed duration: 7:25
+REVIEW COPY — derived from YouTube automatic captions; terminology corrected, not independently audio-verified. Section timestamps are approximate. Unclear wording retained where necessary.
+
+[00:00:01] Application architecture
+
+Moving on to video two. The main application begins with the app.py python file which uses Streamlit to create the website. These inputs in the app include weighted average cost of capital, terminal growth, investment costs, and historical estimation windows as well as exposure parameters. The application transfers these input into engine.py which is responsible for coordinating the financial calculations. The engine imports the corporate financial model in financial model investment model compliance calculations and full portfolio optimizer. The benefit of this structure is that the financial calculations are separate from the user interface making the application easier to test and maintain.
+
+[00:00:49] DCF and equity reconciliation
+
+Looking at the cash flow model, the first financial component in the discounted cash flow model um was the application that calculates enterprise value by discont discounting cash fl discounting future free cash flow from in the terminal value weighted average cost capital determines the rate used to discount these cash flows while terminal growth represents the assumed long-term growth rate. This model prevents terminal growth from equal equaling or exceeded weighted average cost of capital because that would create an invalid terminal value calculation. I also improved the enterprise to equity reconciliation by separately identifying funded debt finance leases and noncontrolling interest using the archived base enterprise value. These adjustments produce a conditional equity value of approximately 252.4 billion or $31.66 per outstanding share.
+
+[00:01:48] Corporate downside integration
+
+These figures previous numbers relate to this slide where the most important interaction occurs inside the engine.py Python model and that is the past corporate downside into VT. The first line calculates downside severity by comparing Walmart's downside enterprise value with its base enterprise value. The second line then multiplies this downside severity by the selected exposure parameter and the resulting value becomes a hypothetical return haircut applied to VT. This creates a direct connection between the corporate finance and investment management models. If this if the corporate downside becomes more severe, the selected exposure increases, the return haircut can increase. The optimizer then receives the adjusted ETF return estimate and recalculates the portfolio out recalculates the portfolio allocation.
+
+[00:02:49] Historical prices and statistics
+
+The historical investment component uses prices for SGOV, IEF, BND, and VT. The data acquisition module is designed to retrieve monthly adjusted closing prices from October 2021 through October 2026. Instead of repeatedly downloading revised historical observations, the applications can save a frozen price snapshot. The snapshot includes retrieval timestamp and a SHA-256 hash which allows the application to identify whether the save data has changed. Monthly returns are calculated by dividing the ending adjusted price by the previous month's adjusted price and subtracting one to make it a percentage. Annualized expected returns are calculated using an arithmetic mean of monthly returns multiplied by 12. The volatility is calculated using the standard deviation of monthly returns multiplied by the root of 12. And the application also calculates correlations between four asset the four assets which are used to construct the portfolio covariance matrix.
+
+[00:03:54] Portfolio risk and benchmarks
+
+It's important to note that these are historical averages. The original investment model searched through portfolios using a 5 percentage point increment. The updated capstone retains this approach for comparison but also contains a continuous optimization system. The objective is to minimize portfolio variance. Portfolio variance is calculated by multiplying the portfolio weights by the covariance matrix and the transposed weights. Because the covariance matrix includes the relationships between different assets, the application accounts for diversification benefits rather than simply averaging individual asset volatilities. This application also compares the optimized portfolio with an equal-weight portfolio. All three portfolios are evaluating using consistent financial inputs.
+
+[00:04:46] Mandate constraints
+
+The updated optimizer incorporates additional investment mandate constraints directly into the optimization process. Portfolio weights must total 100% and negative weights are prohibited. The expected annual net returns must be at least 6.5% while the portfolio must maintain at least 3% in eligible reserves. The optimizer also incorporates a maximum of 8% underlying issuer exposure, a maximum 25% annual turnover limit, and a minimum 90% five-day liquidity requirement. Issuer exposure is calculated by multiplying each ETF's portfolio weight by the issuers's weight within that ETF and aggregating exposure across funds. Turnover is calculated as one-half of the sum of absolute changes between existing and proposed portfolio weights plus previously incurred annual turnover. The application uses documented financial evidence for these calculations.
+
+[00:05:49] Optimization and validation
+
+The full optimizer uses linear programming to determine whether the investment mandate is feasible. It then uses SciPy's continuous optimization functionality to minimize portfolio variance. An independent grid search evaluates portfolios using percentage point increments. With four investment assets, this represents 176,851 possible fully invested long-term, long-only allocations. The purpose of this additional grid search is to compare its results against the continuous optimization model. This application can also calculate the maximum achievable modeled return under the other constraints. If in some event the expected return objective cannot be reached, the application identifies an infeasibility rather than silently relaxing an investment requirement.
+
+[00:06:42] Conclusion
+
+Overall, the application integrates corporate valuation, historical investment analysis, statistical calculations, constrained optimization, and generative AI review. The system is designed to help an investment committee understand both a potential allocation and the limitations of its supporting evidence. Automated tests have been developed for financial calculations, constraint violations, missing evidence, and optimization feasibility. Overall, my recommendation is to defer live use of this model until a few remaining problems have been fixed.

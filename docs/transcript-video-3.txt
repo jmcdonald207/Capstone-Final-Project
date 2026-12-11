@@ -1,0 +1,25 @@
+FIN 43900 — Capstone Project 3
+Video 3 — Investment Committee Presentation
+Presenter: Joshua McDonald
+YouTube displayed duration: 5:36
+REVIEW COPY — derived from YouTube automatic captions; terminology corrected, not independently audio-verified. Section timestamps are approximate. Unclear wording retained where necessary.
+
+[00:00:03] Opening and valuation controls
+
+Hello, here's video three. I use ChatGPT to assist with the development, integration, and validation of this application and the analysis and final decision are my own. So, first thing to look at about this is I have a historical frozen price snapshot that changes numbers based on what historical info you put in. We can also change the weighted average cost of capital, terminal growth percentage, hypothetical VT exposure and annual cost basis points as well as annual estimation buffer as well and the monthly return window to get a base EV, a downside EV and a VT scenario drag. We can also see rationale for the weighted average cost of capital as well as equity bridge which are also located in my GitHub files. And all in all, this produced a hypothetical reduction of 43.62 basis points in VT's expected return. Um I also improved my previous valuation by accounting for debt finance leases and noncontrolling interest resulting in the adjusted base case equity valuation of $32 per share or 31.66 subject to remaining value limitations.
+
+[00:01:41] Portfolio results
+
+Using the 60-month historical ETF data, the unstressed model identifies an allocation of 50% SGOV and 50% VT or 45 and 55 in this case because we made adjustments and it comes up with return of 6.6% a volatility of 8.21 and a reserve of 45%. And the model does pass. Moving on to the integrated test, it comes with an SGOV percentage of 35 and a VT value of 65 with returns of 6.64, volatility of 9.69, and a reserve of 35%.
+
+[00:02:26] Benchmark comparison
+
+Looking at same data comparisons, we got constrained equal weights and an experimental 60/40 split. As you can see, they result in three different amounts. Uh the constraint has an ending reserve percentage of 35%. And the equal weights has a 25%. Volatility is the highest with the 60/40 which makes sense because is it is the least precise of the three and the most precise. Looking at our original return reserve candidate.
+
+[00:03:06] Full-mandate evidence
+
+One significant improvement in my application is the addition of the full mandate optimization. Um rather than evaluating only returns and reserves, the updated system can incorporate issuer concentration turnover and liquidity directly into the optimization process. In a perfect world, unfortunately, a lot of his uh evidence is missing. Uh it was not able to be found online. Everything that we did find online uh accepted though. And looking down, reserve elig eligibility had a verdict of accepted with the user accepting SGOV ETF structure as eligible returns and reserve model. The model passed the reserve calendar passed. The issuer 8% had an insufficient evidence. We could I could not find that one. Annual turnover of 25% insufficient evidence. Liquidity had insufficient and the long only evidence details was a pass.
+
+[00:04:35] Historical data and recommendation
+
+Another important improvement in this was the use of frozen historical adjusted closing prices from Yahoo Finance. Um the simultaneous full mandate optimization had insufficient evidence and here's the Yahoo part. We could also import frozen price CSVs and download snapshot metadata if we wanted to. And the final recommendation that we came up or that I came up with was to continue research but defer live investment mainly because of the insufficient evidence for these three and one but once those were are no longer insufficient I believe this model would be uh usable. Thank you.
